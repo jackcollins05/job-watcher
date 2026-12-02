@@ -97,6 +97,18 @@ def test_non_json_invalid_json_and_error_envelopes_fail(transport, monkeypatch, 
     assert len(runner.calls) == 1
 
 
+@pytest.mark.parametrize("source,delay", [
+    ("tyson_foods", 1.0), ("pepsico", 0.25), ("jpmorgan_chase", 0.25),
+])
+def test_source_delay_applies_to_first_attempt_and_retry(monkeypatch, source, delay):
+    sleeps = []
+    monkeypatch.setattr("job_watcher.adapters.base.time.sleep", sleeps.append)
+    runner = install(monkeypatch, response(status=429, retry_after="3"), response(status=429))
+    assert main(["--source", source, "--dry-run"]) == 1
+    assert len(runner.calls) == 2
+    assert sleeps == [delay, 3, delay]
+
+
 def test_one_transient_retry(transport, monkeypatch):
     runner = install(monkeypatch, response(status=503, retry_after='0'), response())
     transport.request('GET', 'https://example.test/jobs')

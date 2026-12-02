@@ -68,7 +68,9 @@ def fetch_source(source: Source, transport=None, *, fetched_at=None,
     adapter = None
     raw = envelope(source, instant, pages, complete=False)
     try:
-        capture = Capture(transport if transport is not None else JsonTransport(), pages,
+        if transport is None:
+            transport = JsonTransport(delay=1.0) if source.platform == "Workday CXS" else JsonTransport()
+        capture = Capture(transport, pages,
                           smoke_max_pages=max_pages, progress=progress)
         adapter = adapter_for(source)
         try:
@@ -108,7 +110,7 @@ def fetch_source(source: Source, transport=None, *, fetched_at=None,
                            diagnostics=diagnostics, failure_class=getattr(exc, "failure_class", "unexpected_error"))
 
 
-def main(argv=None, *, transport_factory=JsonTransport):
+def main(argv=None, *, transport_factory=None):
     parser = argparse.ArgumentParser(description="Anonymous source smoke test; no file writes")
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--all", action="store_true")
@@ -126,7 +128,7 @@ def main(argv=None, *, transport_factory=JsonTransport):
     failed = False
     for source in selected:
         print(f"{source.key}: fetching...", flush=True)
-        result = fetch_source(source, transport_factory(),
+        result = fetch_source(source, transport_factory() if transport_factory is not None else None,
                               dry_run=True, max_pages=args.max_pages,
                               progress=lambda message, key=source.key: print(f"{key}: {message}", flush=True),
                               validate_pepsico_pagination=args.validate_pepsico_pagination)
