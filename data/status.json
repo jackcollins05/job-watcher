@@ -1,85 +1,85 @@
 {
-  "run_time": "2026-12-01T09:06:09.500106Z",
+  "run_time": "2026-12-02T10:57:06.132836Z",
   "first_run_date": "2026-11-14",
-  "days_with_success": 18,
-  "open": 16636,
-  "new_today": 922,
-  "removed_today": 1906,
+  "days_with_success": 19,
+  "open": 16681,
+  "new_today": 200,
+  "removed_today": 192,
   "sources": [
     {
       "name": "tyson_foods",
-      "ok": true,
-      "count": 582
+      "ok": false,
+      "count": 0
     },
     {
       "name": "keybank",
-      "ok": true,
-      "count": 563
+      "ok": false,
+      "count": 0
     },
     {
       "name": "pepsico",
       "ok": true,
-      "count": 2658
+      "count": 2689
     },
     {
       "name": "jb_hunt",
-      "ok": true,
-      "count": 407
+      "ok": false,
+      "count": 0
     },
     {
       "name": "simmons_bank",
-      "ok": true,
-      "count": 142
+      "ok": false,
+      "count": 0
     },
     {
       "name": "bank_of_america",
-      "ok": true,
-      "count": 1980
+      "ok": false,
+      "count": 0
     },
     {
       "name": "jpmorgan_chase",
       "ok": true,
-      "count": 897
+      "count": 911
     },
     {
       "name": "wells_fargo",
-      "ok": true,
-      "count": 1072
+      "ok": false,
+      "count": 0
     },
     {
       "name": "huntington_bank",
-      "ok": true,
-      "count": 749
+      "ok": false,
+      "count": 0
     },
     {
       "name": "truist",
-      "ok": true,
-      "count": 1259
+      "ok": false,
+      "count": 0
     },
     {
       "name": "pnc",
-      "ok": true,
-      "count": 1607
+      "ok": false,
+      "count": 0
     },
     {
       "name": "us_bank",
-      "ok": true,
-      "count": 1004
+      "ok": false,
+      "count": 0
     },
     {
       "name": "capital_one",
-      "ok": true,
-      "count": 2024
+      "ok": false,
+      "count": 0
     },
     {
       "name": "fifth_third_bank",
-      "ok": true,
-      "count": 853
+      "ok": false,
+      "count": 0
     },
     {
       "name": "bmo",
-      "ok": true,
-      "count": 839
+      "ok": false,
+      "count": 0
     }
   ]
 }
