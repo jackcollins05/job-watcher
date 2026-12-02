@@ -259,8 +259,9 @@ No additional speculative ATS adapters exist.
 HTTP uses **curl**, matching the successful audit probe's TLS/HTTP implementation,
 with an explicit `JobWatcher/0.1` User-Agent and JSON MIME/decoding checks.
 Each attempt has an **8-second connection limit**, a **20-second total transfer
-deadline**, and a **23-second subprocess guard**. The response cap is 16 MiB;
-requests have a 0.25-second delay, with at most one retry for selected transient
+deadline**, and a **23-second subprocess guard**. The response cap is 16 MiB.
+Each Workday attempt waits 1.0 second and other platforms wait 0.25 seconds
+per attempt, with at most one retry for selected transient
 curl errors or HTTP 429/502/503/504. A process-deadline failure is not retried.
 Retry-After values above 10 seconds or unparseable values fail for later retry.
 No cookies, login, auth headers, proxy credentials, HTML bootstrap,
