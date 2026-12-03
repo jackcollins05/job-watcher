@@ -237,7 +237,7 @@ def test_primary_backup_runs_share_one_success_raw_date_and_issue(tmp_path):
         assert len(list((tmp_path / 'raw/2026-01-01').glob('*.json.gz'))) == 2
         assert [owned_day(i) for i in client.issues] == ['2026-01-01']
         rebuild_history(tmp_path, verify=True)
-    assert [call[0] for call in client.calls] == ['create', 'update']
+    assert [call[0] for call in client.calls] == ['create', 'sync', 'update', 'sync']
     assert set(index(result)) == {'alpha:002', 'beta:101'}
 
 
@@ -254,12 +254,19 @@ def test_daily_workflow_redundant_schedules_and_manual_dispatch():
 
 def test_oversized_pipeline_issue_keeps_complete_history(tmp_path):
     import csv
-    from job_watcher.issues import MAX_ISSUE_BYTES
+    from job_watcher.issues import (MAX_COMMENT_BYTES, MAX_ISSUE_BYTES,
+                                    split_issue_report)
     run(tmp_path, 1, {'alpha': [], 'beta': []})
     result = run(tmp_path, 2, {'alpha': [f'{i:04}' for i in range(1000)], 'beta': []})
-    assert 'Report shortened' in result.issue_body
-    assert len(result.issue_body.encode('utf-8')) <= MAX_ISSUE_BYTES
+    assert len(result.issue_body.encode('utf-8')) > 48_000
     assert 'New postings: 1000; removed postings: 0.' in result.issue_body
+    issue_body, comments = split_issue_report(result.issue_body, result.date)
+    assert len(issue_body.encode('utf-8')) <= MAX_ISSUE_BYTES
+    assert all(len(comment.encode('utf-8')) <= MAX_COMMENT_BYTES for comment in comments)
+    full_report = '\n'.join([issue_body, *comments])
+    assert len(comments) >= 1
+    assert all(full_report.count(f'`{posting.posting_id}`') == 1 for posting in result.history)
+    assert all(full_report.count(posting.url) == 1 for posting in result.history)
     with (tmp_path / 'history.csv').open(newline='') as handle:
         assert len(list(csv.DictReader(handle))) == 1000
     assert len(result.history) == 1000
