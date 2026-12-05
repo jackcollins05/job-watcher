@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-04T20:55:05.132490Z",
+  "run_time": "2026-12-05T02:05:57.672767Z",
   "first_run_date": "2026-11-14",
-  "days_with_success": 21,
-  "open": 16702,
-  "new_today": 179,
-  "removed_today": 217,
+  "days_with_success": 22,
+  "open": 16734,
+  "new_today": 53,
+  "removed_today": 51,
   "sources": [
     {
       "name": "tyson_foods",
@@ -19,7 +19,7 @@
     {
       "name": "pepsico",
       "ok": true,
-      "count": 2739
+      "count": 2765
     },
     {
       "name": "jb_hunt",
@@ -29,7 +29,7 @@
     {
       "name": "simmons_bank",
       "ok": true,
-      "count": 133
+      "count": 134
     },
     {
       "name": "bank_of_america",
@@ -39,7 +39,7 @@
     {
       "name": "jpmorgan_chase",
       "ok": true,
-      "count": 891
+      "count": 896
     },
     {
       "name": "wells_fargo",
