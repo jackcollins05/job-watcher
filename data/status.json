@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-19T17:09:04.921396Z",
+  "run_time": "2026-12-19T22:33:59.158807Z",
   "first_run_date": "2026-11-14",
   "days_with_success": 36,
-  "open": 16738,
+  "open": 16742,
   "new_today": 90,
-  "removed_today": 107,
+  "removed_today": 101,
   "sources": [
     {
       "name": "tyson_foods",
@@ -39,7 +39,7 @@
     {
       "name": "jpmorgan_chase",
       "ok": true,
-      "count": 875
+      "count": 879
     },
     {
       "name": "wells_fargo",
