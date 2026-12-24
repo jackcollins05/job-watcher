@@ -1,9 +1,9 @@
 {
-  "run_time": "2026-12-23T19:03:31.328250Z",
+  "run_time": "2026-12-23T23:51:55.269775Z",
   "first_run_date": "2026-11-14",
   "days_with_success": 40,
-  "open": 16616,
-  "new_today": 31,
+  "open": 16642,
+  "new_today": 54,
   "removed_today": 112,
   "sources": [
     {
@@ -28,8 +28,8 @@
     },
     {
       "name": "simmons_bank",
-      "ok": false,
-      "count": 0
+      "ok": true,
+      "count": 155
     },
     {
       "name": "bank_of_america",
@@ -39,7 +39,7 @@
     {
       "name": "jpmorgan_chase",
       "ok": true,
-      "count": 803
+      "count": 825
     },
     {
       "name": "wells_fargo",
@@ -49,7 +49,7 @@
     {
       "name": "huntington_bank",
       "ok": true,
-      "count": 733
+      "count": 732
     },
     {
       "name": "truist",
@@ -69,7 +69,7 @@
     {
       "name": "capital_one",
       "ok": true,
-      "count": 1986
+      "count": 1983
     },
     {
       "name": "fifth_third_bank",
