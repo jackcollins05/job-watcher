@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-25T23:34:30.030596Z",
+  "run_time": "2026-12-26T17:42:32.858100Z",
   "first_run_date": "2026-11-14",
-  "days_with_success": 42,
-  "open": 16625,
+  "days_with_success": 43,
+  "open": 16624,
   "new_today": 0,
-  "removed_today": 9,
+  "removed_today": 1,
   "sources": [
     {
       "name": "tyson_foods",
@@ -69,7 +69,7 @@
     {
       "name": "capital_one",
       "ok": true,
-      "count": 1975
+      "count": 1974
     },
     {
       "name": "fifth_third_bank",
