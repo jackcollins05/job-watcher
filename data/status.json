@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-26T23:01:45.762250Z",
+  "run_time": "2026-12-27T18:06:31.238301Z",
   "first_run_date": "2026-11-14",
-  "days_with_success": 43,
+  "days_with_success": 44,
   "open": 16624,
   "new_today": 0,
-  "removed_today": 1,
+  "removed_today": 0,
   "sources": [
     {
       "name": "tyson_foods",
